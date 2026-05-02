@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Basic Tic Tac Toe</title>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        .box {
+            width: 80px;
+            height: 80px;
+            font-size: 30px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Tic Tac Toe</h1>
+
+    <div>
+        <button class="box" onclick="play(this)"></button>
+        <button class="box" onclick="play(this)"></button>
+        <button class="box" onclick="play(this)"></button><br>
+
+        <button class="box" onclick="play(this)"></button>
+        <button class="box" onclick="play(this)"></button>
+        <button class="box" onclick="play(this)"></button><br>
+
+        <button class="box" onclick="play(this)"></button>
+        <button class="box" onclick="play(this)"></button>
+        <button class="box" onclick="play(this)"></button>
+    </div>
+
+    <br>
+    <button onclick="resetGame()">Restart</button>
+
+    <script>
+        let turn = "X";
+
+        function play(btn) {
+            if (btn.innerHTML == "") {
+                btn.innerHTML = turn;
+                turn = (turn == "X") ? "O" : "X";
+            }
+        }
+
+        function resetGame() {
+            let boxes = document.getElementsByClassName("box");
+            for (let i = 0; i < boxes.length; i++) {
+                boxes[i].innerHTML = "";
+            }
+            turn = "X";
+        }
+    </script>
+
+</body>
+</html>
